@@ -16,8 +16,9 @@ t_mf, R_mf, V_mf = simulate_mean_field(p)
 
 println("Firing rate: ", sum(length, spike_times) / (p.N * p.t_end))
 
-# Voltage of every neuron
-voltage_map = heatmap(times, 1:p.N, voltages;
+# Voltage of every neuron. Drawing this takes most of the memory: add save_neurons = 1:10:10000
+# to Params above to draw every 10th neuron instead (peak 1.3 GB instead of 3.4 GB)
+voltage_map = heatmap(times, p.save_neurons, voltages;
                       clims = (-10, 10), color = :inferno, colorbar = false,
                       ylabel = "neuron")
 

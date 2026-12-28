@@ -13,7 +13,7 @@ There is no noise.
 
     julia --project=. -e 'using Pkg; Pkg.instantiate()'    # first time only
     julia --project=. qif.jl                 # network and mean field
-    julia --project=. compare_solvers.jl     # tan and threshold solvers on the same large networks
+    julia --project=. compare_solvers.jl     # tan and threshold solvers on the same large networks (about 2 minutes)
     julia --project=. test/runtests.jl       # about 1 minute
 
 The figures go to `plots/`. All parameters are in `src/qif_params.jl`.
