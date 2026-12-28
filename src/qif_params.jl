@@ -1,5 +1,8 @@
+using Random
+
 draw_lorentzian(N, η0, Δ, seed) = η0 .+ Δ .* tan.(π .* (rand(Xoshiro(seed), N) .- 0.5))
 
+"Parameters of one QIF population (tau = 1)."
 Base.@kwdef struct Params
     N::Int = 200                       # number of neurons
     η0::Float64 = 1.0                  # centre of the Lorentzian
@@ -11,4 +14,9 @@ Base.@kwdef struct Params
     α::Float64 = 5.0                   # synaptic rate
     h::Float64 = 0.001                 # time step
     t_end::Float64 = 50.0
+    v_peak::Float64 = 100.0            # spike at +v_peak, reset to -v_peak (not used by the tan solver)
+    save_every::Int = 20               # store the voltages every this many steps
 end
+
+"Starting voltages that match the mean field from t = 0: Lorentzian, centre 0, half-width 1."
+lorentzian_start(p::Params) = draw_lorentzian(p.N, 0.0, 1.0, p.seed + 1)
