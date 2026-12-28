@@ -45,6 +45,15 @@ end
 compare(N = 10, t_end = 1.0)
 println("--- the lines above only warm up ---")
 
+
+N = 20000
 save(figure, name) = savefig(figure, joinpath(@__DIR__, "plots", name))
+<<<<<<< HEAD
 save(compare(N = 10000, Δ = 0.1, seed = 2), "compare_rhythm.png")
 save(compare(N = 10000, Δ = 0.5, seed = 2), "compare_no_rhythm.png")
+=======
+save(compare(N = N, Δ = 0.1, seed = 2), "compare_rhythm.png")
+save(compare(N = N, Δ = 0.5, seed = 2), "compare_no_rhythm.png")
+save(compare(N = N, κv = 0.0, seed = 2, t_end = 15.0, with_diffeq = true), "compare_no_gaps.png")
+save(compare(N = N, κv = 0.5, seed = 2, t_end = 15.0, with_diffeq = true), "compare_gaps.png")
+>>>>>>> 4e8daca (change auto N)
