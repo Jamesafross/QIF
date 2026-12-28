@@ -13,7 +13,7 @@ There is no noise.
 
     julia --project=. -e 'using Pkg; Pkg.instantiate()'    # first time only
     julia --project=. qif.jl                 # network and mean field
-    julia --project=. compare_solvers.jl     # every solver on the same network (about 3 minutes)
+    julia --project=. compare_solvers.jl     # tan and threshold solvers on the same large networks
     julia --project=. test/runtests.jl       # about 1 minute
 
 The figures go to `plots/`. All parameters are in `src/qif_params.jl`.
@@ -26,6 +26,11 @@ The figures go to `plots/`. All parameters are in `src/qif_params.jl`.
 | `simulate_threshold` | Euler steps, spike at +100, reset to −100, hold | checking the tan solver, any N |
 | `simulate_diffeq` | the same threshold model with DifferentialEquations.jl | an accurate reference for N up to about 2000 |
 | `simulate_mean_field` | R, V, U, X equations | the limit of large N |
+
+`simulate` and `simulate_threshold` store the voltage of every neuron by default, about
+200 MB for N = 10000 and `t_end = 50`. If you only need R, V or the spikes, set
+`save_neurons = 1:0` and a run needs a few MB. `save_neurons = 1:10:N` stores every 10th
+neuron. This only changes what is stored, not the simulation.
 
 Euler needs a small step: use `h = 0.0001`. At `h = 0.001` its mean voltage is too high.
 

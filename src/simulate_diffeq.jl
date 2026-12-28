@@ -85,7 +85,7 @@ function simulate_diffeq(p::Params; v_start = lorentzian_start(p), tolerance = 1
     save_times = 0:(p.h * p.save_every):p.t_end
     saved = SavedValues(Float64, Tuple{Vector{Float64}, Float64})
     save_state(state, t, integrator) =
-        (state[:, 1], mean_network_voltage(view(state, :, 1), t, p, events))
+        (state[p.save_neurons, 1], mean_network_voltage(view(state, :, 1), t, p, events))
 
     callbacks = CallbackSet(
         ContinuousCallback(distance_to_peak, reset_neurons!, nothing; save_positions = (false, false)),
