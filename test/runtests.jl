@@ -68,6 +68,18 @@ end
     @test maximum(Iterators.flatten(spike_times)) <= 1.0
 end
 
+# Storing fewer voltages must not change the simulation
+@testset "save_neurons, $solver" for (solver, h) in ((simulate, 1e-3), (simulate_threshold, 1e-4), (simulate_diffeq, 1e-3))
+    settings = (N = 50, κv = 0.5, h = h, t_end = 5.0)
+    everyone = solver(Params(; settings...))
+    @test size(everyone[2], 1) == 50
+    for chosen in (1:0, 1:10:50)
+        some = solver(Params(; settings..., save_neurons = chosen))
+        @test some[2] == everyone[2][chosen, :]
+        @test some[3:end] == everyone[3:end]        # spikes, and the rate and mean voltage
+    end
+end
+
 # With gaps the finite threshold matters, so compare the two threshold solvers
 @testset "threshold and DifferentialEquations.jl agree with gaps" begin
     p = Params(N = 50, κv = 0.5, h = 1e-5, save_every = 1000, t_end = 10.0)

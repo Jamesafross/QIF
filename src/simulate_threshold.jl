@@ -28,8 +28,8 @@ function simulate_threshold(p::Params; v_start = lorentzian_start(p))
     # Storage
     times = p.h .* (0:n_steps)
     save_times = times[1:p.save_every:end]
-    voltages = zeros(N, length(save_times))
-    voltages[:, 1] = v
+    voltages = zeros(length(p.save_neurons), length(save_times))
+    voltages[:, 1] .= view(v, p.save_neurons)
     spike_times = [Float64[] for _ in 1:N]
     mean_rate = zeros(n_steps)
     mean_voltage = zeros(n_steps)
@@ -67,7 +67,7 @@ function simulate_threshold(p::Params; v_start = lorentzian_start(p))
         end
 
         if n % p.save_every == 0
-            voltages[:, n ÷ p.save_every + 1] = v
+            voltages[:, n ÷ p.save_every + 1] .= view(v, p.save_neurons)
         end
         mean_rate[n] = n_spikes / (N * p.h)
         mean_voltage[n] = V

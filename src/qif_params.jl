@@ -16,6 +16,7 @@ Base.@kwdef struct Params
     t_end::Float64 = 50.0
     v_peak::Float64 = 100.0            # spike at +v_peak, reset to -v_peak (not used by the tan solver)
     save_every::Int = 20               # store the voltages every this many steps
+    save_neurons::StepRange{Int, Int} = 1:length(η)    # whose voltages to store: 1:0 for none, 1:10:N for every 10th
 end
 
 "Starting voltages that match the mean field from t = 0: Lorentzian, centre 0, half-width 1."
